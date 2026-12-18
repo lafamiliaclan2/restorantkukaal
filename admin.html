@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin | Restorant KUKA</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{background:#f4efe3;color:#1d1a14;font:16px/1.5 system-ui,sans-serif;padding:16px 16px 110px;max-width:760px;margin:0 auto}
+h1{font-size:1.4rem}
+h2{font-size:1.1rem;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;position:sticky;top:0;background:#f4efe3;padding:8px 0;z-index:5}
+.tabs button{flex:1;background:#fff;color:#24301c;border:1.5px solid #d9ccb0}
+.tabs button.on{background:#24301c;color:#fff;border-color:#24301c}
+.card{background:#fff;border:1px solid #e3d8c0;border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;margin:10px 0 4px;font-size:.85rem;color:#6b6350;font-weight:600}
+input,textarea{width:100%;border:1.5px solid #d9ccb0;border-radius:10px;padding:10px;font:inherit;background:#fff;color:inherit}
+textarea{min-height:80px}
+button{background:#b5382b;color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 .95rem system-ui;cursor:pointer}
+button.g{background:#eee6d2;color:#24301c}
+button.x{background:#fbe3df;color:#b5382b}
+button.sm{padding:7px 11px}
+.cat{border-left:4px solid #b5382b}
+.row{display:flex;gap:8px;align-items:center}
+.row>input{flex:1}
+.item{background:#faf6ec;border-radius:10px;padding:10px;margin-top:10px}
+.item .r1{display:grid;grid-template-columns:1fr 100px;gap:8px}
+.item .r2{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.item .r2 input[type=text]{flex:1;min-width:140px}
+.chk{display:flex;align-items:center;gap:6px;font-size:.85rem;margin:0;white-space:nowrap}
+.chk input{width:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3d8c0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.bar button{width:100%;max-width:728px;padding:14px;font-size:1.05rem;background:#24301c}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.ph img{width:76px;height:76px;object-fit:cover;border-radius:10px}
+#heroPrev{width:100%;max-height:170px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+#msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#24301c;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;display:none;z-index:30}
+#login{max-width:340px;margin:20vh auto 0}
+#app{display:none}
+.hint{font-size:.82rem;color:#7a7261;margin-top:6px}
+a{color:#b5382b}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1 style="margin-bottom:16px">Admin: Restorant KUKA</h1>
+  <label for="code">Kodi</label>
+  <input type="password" id="code" autocomplete="current-password">
+  <p id="lerr" style="color:#b5382b;margin:10px 0"></p>
+  <button id="enter">Hyr</button>
+</div>
+
+<div id="app">
+  <div class="top"><h1>Admin</h1><a href="/" target="_blank">Shiko faqen</a></div>
+  <div class="tabs">
+    <button data-t="menu" class="on">Menu</button>
+    <button data-t="foto">Foto</button>
+    <button data-t="info">Të dhëna</button>
+  </div>
+
+  <div id="t-menu"><div id="cats"></div><button class="g" id="addCat">+ Shto kategori</button></div>
+
+  <div id="t-foto" hidden>
+    <div class="card">
+      <h2>Foto kryesore (sfondi i faqes)</h2>
+      <img id="heroPrev" alt="" hidden>
+      <input type="file" id="heroFile" accept="image/*">
+      <p class="row" style="margin-top:8px"><button class="x sm" id="heroDel" hidden>Hiqe foton</button></p>
+    </div>
+    <div class="card">
+      <h2>Galeria</h2>
+      <input type="file" id="gFile" accept="image/*" multiple>
+      <p style="margin-top:10px"><button id="gAdd">Shto foto</button></p>
+      <div id="gList" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div id="t-info" hidden><div class="card" id="info"></div></div>
+</div>
+
+<div class="bar" id="bar" hidden><button id="save">Ruaj ndryshimet</button></div>
+<div id="msg"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const h=(t,p={},...c)=>{const e=document.createElement(t);for(const k in p){if(k==='on')for(const v in p.on)e.addEventListener(v,p.on[v]);else if(k==='cls')e.className=p[k];else if(k in e)e[k]=p[k];else e.setAttribute(k,p[k])}e.append(...c);return e};
+let CODE=localStorage.getItem('kukacode')||'',S=null;
+const say=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>m.style.display='none',2800)};
+
+async function api(body){
+  const r=await fetch('/api',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:CODE,...body})});
+  const j=await r.json().catch(()=>({error:'Serveri nuk u përgjigj. Kontrollo që funksioni /api është deploy-uar.'}));
+  if(!r.ok)throw new Error(j.error||'Gabim');return j;
+}
+
+/* ---------- Menu editor ---------- */
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];renderMenu()};
+function renderMenu(){
+  const box=$('#cats');box.innerHTML='';
+  S.menu.forEach((c,ci)=>{
+    const card=h('div',{cls:'card cat'});
+    card.append(h('div',{cls:'row'},
+      h('input',{value:c.name,placeholder:'Emri i kategorisë (p.sh. Sallata)',on:{input:e=>c.name=e.target.value}}),
+      h('button',{cls:'g sm',textContent:'↑',on:{click:()=>move(S.menu,ci,-1)}}),
+      h('button',{cls:'g sm',textContent:'↓',on:{click:()=>move(S.menu,ci,1)}}),
+      h('button',{cls:'x sm',textContent:'Fshi',on:{click:()=>{if(confirm('Ta fshij kategorinë me gjithë pjatat?')){S.menu.splice(ci,1);renderMenu()}}}})));
+    c.items.forEach((it,ii)=>{
+      card.append(h('div',{cls:'item'},
+        h('div',{cls:'r1'},
+          h('input',{value:it.name,placeholder:'Emri i pjatës',on:{input:e=>it.name=e.target.value}}),
+          h('input',{value:it.price,placeholder:'Çmimi',on:{input:e=>it.price=e.target.value}})),
+        h('div',{cls:'r2'},
+          h('input',{type:'text',value:it.desc||'',placeholder:'Përshkrimi (opsionale)',on:{input:e=>it.desc=e.target.value}}),
+          h('label',{cls:'chk'},h('input',{type:'checkbox',checked:!it.off,on:{change:e=>it.off=!e.target.checked}}),'Shfaqe'),
+          h('button',{cls:'g sm',textContent:'↑',on:{click:()=>move(c.items,ii,-1)}}),
+          h('button',{cls:'g sm',textContent:'↓',on:{click:()=>move(c.items,ii,1)}}),
+          h('button',{cls:'x sm',textContent:'✕',on:{click:()=>{c.items.splice(ii,1);renderMenu()}}}))));
+    });
+    card.append(h('p',{style:'margin-top:12px'},h('button',{cls:'g',textContent:'+ Shto pjatë',on:{click:()=>{c.items.push({id:uid('i'),name:'',desc:'',price:'',off:false});renderMenu()}}})));
+    box.append(card);
+  });
+}
+$('#addCat').onclick=()=>{S.menu.push({id:uid('c'),name:'',items:[]});renderMenu();scrollTo(0,document.body.scrollHeight)};
+
+/* ---------- Info ---------- */
+const INFO=[['name','Emri'],['tagline','Nën-titulli'],['about','Rreth nesh'],['address','Adresa'],['hours','Orari (p.sh. Çdo ditë 08:00 - 24:00)'],['phone','Telefoni që shfaqet'],['whatsapp','WhatsApp (me prefiks, pa +: 355696555788)'],['instagram','Instagram (pa @, opsionale)']];
+function renderInfo(){
+  const b=$('#info');b.innerHTML='';
+  INFO.forEach(([k,l])=>{
+    const big=k==='about'||k==='hours';
+    b.append(h('label',{textContent:l}),h(big?'textarea':'input',{value:S[k]||'',on:{input:e=>S[k]=e.target.value}}));
+  });
+}
+
+/* ---------- Photos ---------- */
+function renderPhotos(){
+  const hp=$('#heroPrev');hp.hidden=!S.hero;if(S.hero)hp.src=S.hero;$('#heroDel').hidden=!S.hero;
+  const l=$('#gList');l.innerHTML='';
+  S.gallery.forEach(p=>l.append(h('div',{cls:'ph'},h('img',{src:p.url,alt:''}),
+    h('button',{cls:'x sm',textContent:'Fshi',on:{click:async()=>{if(!confirm('Ta fshij foton?'))return;
+      try{S.gallery=(await api({action:'delete',id:p.id})).settings.gallery;renderPhotos();say('U fshi')}catch(e){say(e.message)}}}}))));
+}
+function resize(file,max){
+  return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};
+    img.onerror=()=>rej(new Error('Foto nuk hapet'));img.src=u})
+}
+$('#heroFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{say('Po ngarkohet...');const r=await api({action:'upload',kind:'hero',dataUrl:await resize(f,1800)});S.hero=r.settings.hero;renderPhotos();say('U ndryshua')}catch(x){say(x.message)}e.target.value=''};
+$('#heroDel').onclick=async()=>{try{S.hero=(await api({action:'clearHero'})).settings.hero;renderPhotos()}catch(x){say(x.message)}};
+$('#gAdd').onclick=async()=>{const fs=[...$('#gFile').files];if(!fs.length)return say('Zgjidh foto');
+  try{for(let i=0;i<fs.length;i++){say(`Po ngarkohet ${i+1}/${fs.length}...`);
+    S.gallery=(await api({action:'upload',dataUrl:await resize(fs[i],1400)})).settings.gallery}
+    $('#gFile').value='';renderPhotos();say('Fotot u shtuan')}catch(x){say(x.message)}};
+
+/* ---------- Tabs, save, login ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['menu','foto','info'].forEach(t=>$('#t-'+t).hidden=t!==b.dataset.t);
+  $('#bar').hidden=b.dataset.t==='foto';
+});
+$('#save').onclick=async()=>{
+  try{const r=await api({action:'save',settings:{...S,menu:S.menu.filter(c=>c.name.trim()).map(c=>({...c,items:c.items.filter(i=>i.name.trim())}))}});
+    S.menu=r.settings.menu;renderMenu();say('U ruajt ✓')}catch(e){say(e.message)}
+};
+async function login(){
+  try{S=(await api({action:'login'})).settings;localStorage.setItem('kukacode',CODE);
+    $('#login').style.display='none';$('#app').style.display='block';$('#bar').hidden=false;
+    renderMenu();renderInfo();renderPhotos()}
+  catch(e){$('#lerr').textContent=e.message;localStorage.removeItem('kukacode')}
+}
+$('#enter').onclick=()=>{CODE=$('#code').value;login()};
+$('#code').onkeydown=e=>{if(e.key==='Enter')$('#enter').click()};
+if(CODE)login();
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Restorant KUKA | Bar & Restorant në Durrës</title>
+<meta name="description" content="Restorant KUKA në Durrës: ushqim i shijshëm, oborr i gjelbëruar dhe shërbim i ngrohtë. Shiko menunë dhe çmimet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a14;--olive:#24301c;--olive2:#3b4a2a;--red:#b5382b;--cream:#f7f1e5;--paper:#fcf9f2;--gold:#c9a35b;--mute:#7a7261;
+--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font:400 1.05rem/1.65 var(--sans);color:var(--ink);background:var(--cream);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+.eyebrow{font:700 .78rem var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+h2{font:800 clamp(2rem,6vw,3rem)/1.1 var(--serif);margin-bottom:14px}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font:700 .98rem var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 10px 26px -10px var(--red)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn.dark{background:var(--olive);color:#fff}
+
+/* Header */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:.3s;padding-top:env(safe-area-inset-top)}
+header.solid{background:rgba(29,35,21,.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+header b{font:800 1.15rem var(--serif);color:#fff;letter-spacing:.04em}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:#efe6d2;text-decoration:none;font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--gold)}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;position:relative;overflow:hidden;
+background:radial-gradient(700px 420px at 85% 15%,rgba(181,56,43,.55),transparent 65%),radial-gradient(800px 500px at 10% 90%,rgba(110,140,60,.35),transparent 65%),linear-gradient(160deg,#1b2414,#2d3a20 55%,#1d1a14);
+background-size:cover;background-position:center}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(14,18,9,.52);opacity:var(--ov,0)}
+.hero::after{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.hero .in{position:relative;z-index:1;padding:110px 22px 80px}
+.hero .tag{font:500 .85rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.hero h1{font:800 clamp(3rem,13vw,7.5rem)/.95 var(--serif);letter-spacing:.01em;text-wrap:balance;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero .line{width:64px;height:3px;background:var(--gold);margin:28px auto}
+.hero p.sub{max-width:36ch;margin:0 auto 34px;color:#ede3cd;font-size:1.15rem}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scroll{position:absolute;bottom:26px;left:50%;width:2px;height:46px;background:linear-gradient(var(--gold),transparent);z-index:1;animation:sc 2s ease-in-out infinite}
+@keyframes sc{50%{transform:translateY(10px);opacity:.4}}
+
+/* About */
+.about{display:grid;gap:40px;grid-template-columns:1.2fr 1fr;align-items:center}
+.about p{font-size:1.18rem;color:#3d382c}
+.facts{display:grid;gap:12px}
+.fact{background:var(--paper);border:1px solid #e6dcc6;border-radius:18px;padding:18px 20px}
+.fact small{display:block;color:var(--mute);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.fact span{white-space:pre-line}
+
+/* Menu */
+#menu{background:var(--paper)}
+.mhead{text-align:center;margin-bottom:30px}
+.chips{position:sticky;top:66px;z-index:9;background:var(--paper);padding:12px 0;margin:0 -22px 30px;overflow-x:auto;display:flex;gap:10px;padding-inline:22px;scrollbar-width:none;border-bottom:1px solid #e9dfca}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:9px 20px;border-radius:999px;border:1.5px solid #d9ccb0;text-decoration:none;font-weight:700;font-size:.92rem;color:var(--olive)}
+.chips a:hover{background:var(--olive);color:#fff;border-color:var(--olive)}
+.cat{margin-bottom:54px}
+.cat h3{font:800 clamp(1.6rem,5vw,2.2rem) var(--serif);color:var(--red);margin-bottom:6px;display:flex;align-items:center;gap:16px}
+.cat h3::after{content:"";flex:1;height:1px;background:#d9ccb0}
+.items{display:grid;gap:0 56px;grid-template-columns:1fr 1fr}
+.it{padding:16px 0;border-bottom:1px dashed #e2d6bb}
+.row{display:flex;align-items:baseline;gap:10px}
+.row b{font-weight:700;font-size:1.08rem}
+.dots{flex:1;border-bottom:2px dotted #cdbd9a;transform:translateY(-5px);min-width:16px}
+.price{font:800 1.1rem var(--serif);color:var(--red);white-space:nowrap}
+.desc{color:var(--mute);font-size:.95rem;margin-top:2px;max-width:46ch}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+
+/* Gallery */
+#galeria{background:var(--olive);color:#fff}
+#galeria .eyebrow{color:var(--gold)}
+.grid{columns:3 240px;column-gap:14px;margin-top:30px}
+.grid figure{break-inside:avoid;margin-bottom:14px;border-radius:16px;overflow:hidden;cursor:zoom-in}
+.grid img{width:100%;display:block;transition:transform .5s}
+.grid figure:hover img{transform:scale(1.05)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:90vh;border-radius:10px}
+
+/* Contact */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:26px}
+.card{background:var(--paper);border:1px solid #e6dcc6;border-radius:20px;padding:24px;text-decoration:none;display:block;transition:.2s}
+.card:hover{border-color:var(--red);transform:translateY(-3px)}
+.card small{display:block;color:var(--mute);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.card strong{font:600 1.2rem var(--serif)}
+footer{background:var(--ink);color:#bdb29a;text-align:center;padding:34px 20px calc(34px + env(safe-area-inset-bottom));font-size:.92rem}
+footer b{font-family:var(--serif);color:#fff;font-size:1.2rem;display:block;margin-bottom:4px}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:760px){.about,.items{grid-template-columns:1fr}.items{gap:0}nav a.h{display:none}section{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.scroll{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hd"><div class="wrap">
+  <b class="nm">RESTORANT KUKA</b>
+  <nav><a class="h" href="#menu">Menu</a><a class="h" href="#galeria" id="navG">Galeria</a><a class="h" href="#kontakt">Kontakt</a><a class="btn red" id="callTop" href="#" style="padding:9px 18px;color:#fff">Telefono</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="in">
+    <p class="tag" id="tag"></p>
+    <h1 class="nm">RESTORANT KUKA</h1>
+    <div class="line"></div>
+    <p class="sub" id="heroSub">Shije e vërtetë, atmosferë e qetë.</p>
+    <div class="btns">
+      <a class="btn red" href="#menu">Shiko menunë</a>
+      <a class="btn ghost" id="waHero" href="#" target="_blank" rel="noopener">Rezervo në WhatsApp</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</section>
+
+<section id="rreth"><div class="wrap about">
+  <div class="rv"><p class="eyebrow">Rreth nesh</p><h2>Mirë se vini</h2><p id="about"></p></div>
+  <div class="facts rv" id="facts"></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+  <div class="mhead rv"><p class="eyebrow">Menuja jonë</p><h2>Çfarë ofrojmë</h2></div>
+  <div class="chips" id="chips"></div>
+  <div id="cats"></div>
+</div></section>
+
+<section id="galeria"><div class="wrap">
+  <p class="eyebrow">Galeria</p><h2>Nga vendi ynë</h2>
+  <div class="grid" id="gal"></div>
+</div></section>
+
+<section id="kontakt"><div class="wrap">
+  <p class="eyebrow">Kontakt</p><h2>Na gjeni këtu</h2>
+  <div class="cards" id="cards"></div>
+</div></section>
+</main>
+
+<footer><b class="nm">RESTORANT KUKA</b><span id="fAddr"></span></footer>
+<div id="lb"><img alt=""></div>
+
+<script>
+const D={name:"RESTORANT KUKA",tagline:"Bar · Restorant · Durrës",about:"Mirë se vini te Restorant KUKA.",hours:"",address:"Rruga Alfonsi Vil i Napolit 1694, Durrës",phone:"069 655 5788",whatsapp:"355696555788",instagram:"",hero:"",menu:[],gallery:[]};
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let S=D;
+
+function render(){
+  document.querySelectorAll('.nm').forEach(e=>e.textContent=S.name);
+  document.title=S.name+' | Bar & Restorant në Durrës';
+  $('#tag').textContent=S.tagline;
+  $('#about').textContent=S.about;
+  $('#fAddr').textContent=S.address;
+  const hero=$('#top');
+  if(S.hero){hero.style.backgroundImage=`url(${S.hero})`;hero.style.setProperty('--ov',1)}else{hero.style.backgroundImage='';hero.style.setProperty('--ov',0)}
+
+  const tel='tel:+'+S.whatsapp.replace(/\D/g,'');
+  const wa='https://wa.me/'+S.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent('Përshëndetje, dua të rezervoj një tavolinë te '+S.name+'.');
+  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(S.name+' '+S.address);
+  $('#callTop').href=tel;$('#waHero').href=wa;
+
+  // facts
+  const f=$('#facts');f.innerHTML='';
+  [['Adresa',S.address],['Orari',S.hours],['Telefon',S.phone]].forEach(([k,v])=>{if(!v)return;const d=el('div','fact');d.append(el('small','',k),el('span','',v));f.append(d)});
+
+  // menu
+  const cats=(S.menu||[]).map(c=>({...c,items:(c.items||[]).filter(i=>!i.off&&i.name)})).filter(c=>c.name&&c.items.length);
+  const chips=$('#chips'),box=$('#cats');chips.innerHTML='';box.innerHTML='';
+  if(!cats.length){chips.style.display='none';box.append(el('p','empty','Menuja do të shtohet së shpejti.'))}
+  else{chips.style.display='';cats.forEach(c=>{
+    const a=el('a','',c.name);a.href='#c-'+c.id;chips.append(a);
+    const s=el('div','cat rv');s.id='c-'+c.id;s.append(el('h3','',c.name));
+    const g=el('div','items');
+    c.items.forEach(i=>{const d=el('div','it'),r=el('div','row');r.append(el('b','',i.name));
+      if(i.price){r.append(el('span','dots'),el('span','price',i.price))}
+      d.append(r);if(i.desc)d.append(el('p','desc',i.desc));g.append(d)});
+    s.append(g);box.append(s)})}
+
+  // gallery
+  const g=$('#gal');g.innerHTML='';
+  const has=S.gallery&&S.gallery.length;
+  $('#galeria').style.display=has?'':'none';$('#navG').style.display=has?'':'none';
+  (S.gallery||[]).forEach(p=>{const fg=el('figure'),im=new Image();im.src=p.url;im.alt=S.name;im.loading='lazy';fg.append(im);
+    fg.onclick=()=>{$('#lb img').src=p.url;$('#lb').classList.add('on')};g.append(fg)});
+
+  // contact
+  const c=$('#cards');c.innerHTML='';
+  const card=(k,v,h,ext)=>{const a=el('a','card');a.href=h;if(ext){a.target='_blank';a.rel='noopener'}a.append(el('small','',k),el('strong','',v));c.append(a)};
+  card('Telefono',S.phone,tel);
+  card('WhatsApp','Rezervo tavolinën',wa,1);
+  card('Adresa',S.address,map,1);
+  if(S.instagram)card('Instagram','@'+S.instagram.replace('@',''),'https://instagram.com/'+S.instagram.replace('@',''),1);
+  observe();
+}
+
+let io;
+function observe(){
+  if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}
+  io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
+}
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+const hd=$('#hd');const sc=()=>hd.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
+
+render();
+fetch('/api').then(r=>r.ok?r.json():D).then(s=>{S={...D,...s};render()}).catch(()=>{});
+</script>
+</body>
+</html>
